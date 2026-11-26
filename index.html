@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Abastecimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Controle de Abastecimento</h1>
+        <p>Registre cada venda da bomba e acompanhe o resumo do dia.</p>
+    </header>
+
+    <main>
+        <section class="bomba" aria-labelledby="titulo-bomba">
+            <h2 id="titulo-bomba">Bomba</h2>
+
+            <div class="visor" aria-live="polite">
+                <span>Total a pagar</span>
+                <output id="visor-total">R$ 0,00</output>
+            </div>
+
+            <form id="formulario" novalidate>
+                <fieldset>
+                    <legend>Combustível</legend>
+                    <label class="bico alcool">
+                        <input type="radio" name="combustivel" value="Álcool">
+                        <span>Álcool</span>
+                    </label>
+                    <label class="bico gasolina">
+                        <input type="radio" name="combustivel" value="Gasolina" checked>
+                        <span>Gasolina</span>
+                    </label>
+                    <label class="bico diesel">
+                        <input type="radio" name="combustivel" value="Diesel">
+                        <span>Diesel</span>
+                    </label>
+                </fieldset>
+
+                <div class="campos">
+                    <label>
+                        Litros
+                        <input type="text" id="litros" inputmode="decimal" placeholder="30" autocomplete="off">
+                    </label>
+                    <label>
+                        Preço do litro (R$)
+                        <input type="text" id="preco" inputmode="decimal" placeholder="6,19" autocomplete="off">
+                    </label>
+                </div>
+
+                <p id="erro" class="erro" role="alert"></p>
+
+                <button type="submit">Registrar abastecimento</button>
+            </form>
+        </section>
+
+        <section class="resumo" aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo">Resumo do dia</h2>
+
+            <dl>
+                <div><dt>Faturamento</dt><dd id="faturamento">R$ 0,00</dd></div>
+                <div><dt>Litros vendidos</dt><dd id="total-litros">0,00</dd></div>
+                <div><dt>Média por venda</dt><dd id="media">R$ 0,00</dd></div>
+                <div><dt>Maior venda</dt><dd id="maior">R$ 0,00</dd></div>
+                <div><dt>Mais usado</dt><dd id="mais-usado">Sem vendas</dd></div>
+            </dl>
+
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Combustível</th>
+                            <th>Litros</th>
+                            <th>Preço</th>
+                            <th>Total</th>
+                            <th><span class="escondido">Ação</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+            <p id="vazio" class="vazio">Nenhuma venda ainda. Preencha os dados da bomba para registrar a primeira.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
